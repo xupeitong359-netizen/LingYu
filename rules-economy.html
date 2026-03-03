@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>经济系统 - 粉丝大陆</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,107,107,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0,200,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.3);
+            overflow: hidden;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 60px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -50px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            font-size: 2.8em;
+            margin-bottom: 10px;
+            font-weight: 800;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.95;
+        }
+
+        .back-button {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .back-button:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateX(-5px);
+        }
+
+        .content {
+            padding: 60px 40px;
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(248,249,255,0.5) 100%);
+        }
+
+        .section {
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            font-weight: 700;
+            border-bottom: 3px solid;
+            border-image: linear-gradient(90deg, #667eea, #764ba2, #f093fb) 1;
+        }
+
+        .subsection {
+            margin-bottom: 35px;
+            margin-left: 20px;
+        }
+
+        .subsection-title {
+            font-size: 1.4em;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .subsection-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .subsection-content {
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0e7ff 100%);
+            padding: 25px;
+            border-left: 5px solid;
+            border-image: linear-gradient(180deg, #667eea, #764ba2) 1;
+            border-radius: 10px;
+            line-height: 1.9;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .subsection-content:hover {
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        ul {
+            margin-left: 25px;
+        }
+
+        .nested-list {
+            margin-top: 12px;
+            margin-left: 25px;
+        }
+
+        li {
+            margin-bottom: 14px;
+            line-height: 1.9;
+            position: relative;
+            padding-left: 8px;
+        }
+
+        li::before {
+            content: '▸';
+            position: absolute;
+            left: -15px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        li strong {
+            color: #667eea;
+            font-weight: 700;
+            background: linear-gradient(120deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .formula-box {
+            background: linear-gradient(135deg, #fff4e6 0%, #ffe6cc 100%);
+            border-left: 5px solid #f39c12;
+            padding: 20px 25px;
+            margin: 20px 0;
+            border-radius: 10px;
+            font-size: 1.05em;
+            text-align: center;
+            font-weight: 600;
+            box-shadow: 0 8px 25px rgba(243, 156, 18, 0.15);
+        }
+
+        .formula-box strong {
+            color: #d68910;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px 20px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        td {
+            text-align: center;
+        }
+
+        tr:hover {
+            background: #f8f9ff;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            text-align: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .content {
+                padding: 40px 25px;
+            }
+
+            .table-container {
+                font-size: 0.9em;
+            }
+
+            th, td {
+                padding: 10px 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-content">
+                <a href="index.html" class="back-button">← 返回首页</a>
+                <h1>💰 经济系统</h1>
+                <p>国家经济、商贸与资源产出规则</p>
+            </div>
+        </div>
+
+        <div class="content">
+            <div class="section">
+                <h2 class="section-title">国家经济值</h2>
+
+                <div class="subsection">
+                    <div class="subsection-title">经济值计算</div>
+                    <div class="subsection-content">
+                        <p>国家经济值由<strong>人口</strong>与<strong>科技发达指数排名</strong>共同决定：</p>
+                        <div class="formula-box">
+                            <strong>经济值 = 人口数量 × 科技指数</strong>
+                        </div>
+                        <p>其中科技发达指数排名系数如下：</p>
+                        <p>科技指数采用<strong>现实人类发展指数（HDI）</strong>，范围为0-1.0：</p>
+                        <ul class="nested-list">
+                            <li>人类发展指数0.9 → 经济值系数×0.9</li>
+                            <li>人类发展指数0.8 → 经济值系数×0.8</li>
+                            <li>人类发展指数0.7 → 经济值系数×0.7</li>
+                            <li>以此类推，<strong>经济值 = 人口数量 × 现实HDI值</strong></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">通用货币</h2>
+
+                <div class="subsection">
+                    <div class="subsection-title">民工使用权</div>
+                    <div class="subsection-content">
+                        <p>粉丝大陆通用货币为<strong>一小时的民工使用权</strong>，简称<span class="highlight">工时</span>。</p>
+                        <ul class="nested-list">
+                            <li>所有商业交易、购买、出售均以<strong>工时</strong>为单位</li>
+                            <li>工时可在国际商场中自由交换矿物等资源</li>
+                            <li>工时数量反映国家的经济储备和购买力</li>
+                            <li>工时所换取的资源根据卖家而定，无建议销售价</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">国际商场</h2>
+
+                <div class="subsection">
+                    <div class="subsection-title">商场概述</div>
+                    <div class="subsection-content">
+                        <p>国际商场是各国进行资源交易的中心，提供<strong>统一的交易平台</strong>和<strong>公平的交易规则</strong>。</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">可交易矿物</div>
+                    <div class="subsection-content">
+                        <ul>
+                            <li><strong>铁矿：</strong>基础工业矿物，应用最广泛</li>
+                            <li><strong>铝矿：</strong>高端制造业常用</li>
+                            <li><strong>铜矿：</strong>电气工业必需品</li>
+                            <li><strong>稀土：</strong>高端工业与科技用途</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">交易规则</div>
+                    <div class="subsection-content">
+                        <ul>
+                            <li><strong>购买：</strong>使用工时从国际商场购买矿物资源</li>
+                            <li><strong>出售：</strong>将本国生产的矿物资源出售至国际商场获取工时</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">矿物价格参考表（浮动价格）</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>矿物类型</th>
+                                <th>基础价格（工时/单位）</th>
+                                <th>市场供应情况</th>
+                            </tr>
+                            <tr>
+                                <td>铁矿</td>
+                                <td>1000</td>
+                                <td>丰富</td>
+                            </tr>
+                            <tr>
+                                <td>铝矿</td>
+                                <td>120</td>
+                                <td>较丰富</td>
+                            </tr>
+                            <tr>
+                                <td>铜矿</td>
+                                <td>250</td>
+                                <td>适中</td>
+                            </tr>
+                            <tr>
+                                <td>稀土</td>
+                                <td>80</td>
+                                <td>稀缺</td>
+                            </tr>
+                            <tr>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2 class="section-title">固定资源产出</h2>
+
+                <div class="subsection">
+                    <div class="subsection-title">产出规则</div>
+                    <div class="subsection-content">
+                        <p>每个国家根据领土面积获得<strong>固定的资源产出</strong>：</p>
+                        <div class="formula-box">
+                            <strong>基础产出 = 领土面积 ÷ 20万平方千米</strong><br>
+                            （以20万平方千米为一个产出单位）
+                        </div>
+                        <p style="margin-top: 15px;">例：领土100万平方千米的国家，基础产出倍数为5</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">产出资源</div>
+                    <div class="subsection-content">
+                        <ul>
+                            <li><strong>每个产出单位（20万平方千米）：</strong>每月固定产出</li>
+                            <li class="nested-list" style="margin-left: 0; list-style: none; padding: 10px 0;">
+                                <ul class="nested-list">
+                                    <li>铁矿：200单位</li>
+                                    <li>铝矿：120单位</li>
+                                    <li>铜矿：80单位</li>
+                                    <li>稀土：不自动产出</li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            <div class="section">
+                <h2 class="section-title">矿场产出</h2>
+
+                <div class="subsection">
+                    <div class="subsection-title">矿场资源丰富度</div>
+                    <div class="subsection-content">
+                        <p>矿场中的矿物资源<strong>极其丰富</strong>，产出量远远超过固定产出。矿场类型和产出如下：</p>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">矿场类型与产出</div>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>矿场类型</th>
+                                <th>主要产出矿物</th>
+                                <th>时产出量</th>
+                                <th>稀缺度</th>
+                            </tr>
+                            <tr>
+                                <td><strong>大型铁矿场</strong></td>
+                                <td>铁矿</td>
+                                <td>5000单位</td>
+                                <td>常见</td>
+                            </tr>
+                            <tr>
+                                <td><strong>铝矿厂</strong></td>
+                                <td>铝矿</td>
+                                <td>700单位</td>
+                                <td>常见</td>
+                            </tr>
+                            <tr>
+                                <td><strong>铜矿场</strong></td>
+                                <td>铜矿</td>
+                                <td>1000单位</td>
+                                <td>较少</td>
+                            </tr>
+                            <tr>
+                                <td><strong>稀土矿场</strong></td>
+                                <td>稀土金属</td>
+                                <td>100单位</td>
+                                <td>稀缺</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="subsection">
+                    <div class="subsection-title">矿场运营规则</div>
+                    <div class="subsection-content">
+                        <ul>
+                            <li><strong>占领矿场：</strong>通过军事占领或条约获得矿场的开采权</li>
+                            <li><strong>自动产出：</strong>每月自动产出相应数量的矿物资源</li>
+                            <li><strong>开采效率：</strong>可通过科技升级或建设采矿设施提高开采效率</li>
+                            <li><strong>矿场稀缺：</strong>高级矿场（稀有金属、宝石）稀少，是国家争夺的焦点</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <div class="section">
+                <h2 class="section-title">经济影响与策略</h2>
+
+                <div class="subsection">
+                    <div class="subsection-title">经济建议</div>
+                    <div class="subsection-content">
+                        <ul>
+                            <li><strong>平衡发展：</strong>优先发展人口和科技，提升经济值</li>
+                            <li><strong>矿产争夺：</strong>早期占领高级矿场，获得经济优势</li>
+                            <li><strong>国际贸易：</strong>利用矿物价格波动进行套利交易</li>
+                            <li><strong>储备管理：</strong>合理储备工时，预防经济风险</li>
+                            <li><strong>盟国协作：</strong>与盟国建立长期贸易关系，共同发展</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>⚖️ 规则最终解释权归玲玉所有</p>
+        </div>
+    </div>
+</body>
+</html>

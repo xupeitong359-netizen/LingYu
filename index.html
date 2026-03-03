@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>粉丝大陆 - 游戏规则中心</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(255,107,107,0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0,200,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 20px;
+            padding: 60px 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.2);
+            margin-bottom: 60px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header h1 {
+            font-size: 4em;
+            background: linear-gradient(120deg, #667eea, #764ba2, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .header p {
+            font-size: 1.3em;
+            color: #764ba2;
+            font-weight: 500;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .rule-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .rule-card:nth-child(1) { animation-delay: 0.1s; }
+        .rule-card:nth-child(2) { animation-delay: 0.2s; }
+        .rule-card:nth-child(3) { animation-delay: 0.3s; }
+        .rule-card:nth-child(4) { animation-delay: 0.4s; }
+        .rule-card:nth-child(5) { animation-delay: 0.5s; }
+        .rule-card:nth-child(6) { animation-delay: 0.6s; }
+        .rule-card:nth-child(7) { animation-delay: 0.7s; }
+        .rule-card:nth-child(8) { animation-delay: 0.8s; }
+        .rule-card:nth-child(9) { animation-delay: 0.9s; }
+
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+        }
+
+        .rule-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.25);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            color: #667eea;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .card-description {
+            color: #666;
+            font-size: 0.95em;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card-link {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            font-size: 0.95em;
+        }
+
+        .card-link:hover {
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+            transform: scale(1.05);
+        }
+
+        .footer {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.1);
+            margin-top: 40px;
+        }
+
+        .footer p {
+            color: #764ba2;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .footer-emoji {
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5em;
+            }
+
+            .rules-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .update-note {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-left: 5px solid #ff9a56;
+            padding: 20px 25px;
+            margin: 30px auto;
+            border-radius: 10px;
+            color: #c65911;
+            max-width: 600px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(255, 154, 86, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏛️ 粉丝大陆</h1>
+            <p>V9 游戏规则中心</p>
+        </div>
+
+        <div class="update-note">
+            📢 欢迎来到粉丝大陆V9！点击下方卡片了解详细规则
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-card">
+                <span class="card-icon">💬</span>
+                <div class="card-title">群聊相关</div>
+                <div class="card-description">了解进群规则、禁止事项和群管理规范</div>
+                <a href="rules-chat.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">📋</span>
+                <div class="card-title">基本规则</div>
+                <div class="card-description">疆域面积、扩张规则和国家建立基础</div>
+                <a href="rules-basic.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">📜</span>
+                <div class="card-title">条约系统</div>
+                <div class="card-description">军事通行权、互不侵犯条约、驻港权等</div>
+                <a href="rules-treaties.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">🔬</span>
+                <div class="card-title">科研系统</div>
+                <div class="card-description">海军、陆军、工业科研等级与升级</div>
+                <a href="rules-research.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">⚔️</span>
+                <div class="card-title">战斗机制</div>
+                <div class="card-description">陆战、海战、策略选择和战斗结果</div>
+                <a href="rules-combat.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">⛏️</span>
+                <div class="card-title">矿物开采</div>
+                <div class="card-description">矿物类型、矿区规则和开采效率</div>
+                <a href="rules-mining.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">🏗️</span>
+                <div class="card-title">建设系统</div>
+                <div class="card-description">建筑分类、建设规则和造价表</div>
+                <a href="rules-construction.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">🎖️</span>
+                <div class="card-title">军事物品</div>
+                <div class="card-description">步兵装备、火炮、坦克等军事物品造价</div>
+                <a href="rules-military.html" class="card-link">📖 查看规则</a>
+            </div>
+
+            <div class="rule-card">
+                <span class="card-icon">💰</span>
+                <div class="card-title">经济系统</div>
+                <div class="card-description">国家经济、国际商场、货币与资源产出</div>
+                <a href="rules-economy.html" class="card-link">📖 查看规则</a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><span class="footer-emoji">⚖️</span>规则最终解释权归玲玉所有</p>
+        </div>
+    </div>
+</body>
+</html>
